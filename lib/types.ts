@@ -10,4 +10,6 @@ export interface Transcriber {
   start: (audioData: AudioBuffer | undefined) => void
   output?: TranscriberData
   llmResponse?: string
+  ttsStatus?: 'idle'|'speaking'|'done'|'error'
+  timings?: Record<string, number>
 }
