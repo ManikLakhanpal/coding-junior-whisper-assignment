@@ -9,4 +9,5 @@ export interface Transcriber {
   modelLoadingProgress: number
   start: (audioData: AudioBuffer | undefined) => void
   output?: TranscriberData
+  llmResponse?: string
 }

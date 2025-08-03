@@ -1,10 +1,12 @@
 import { useCallback, useMemo, useState } from 'react'
+import axios from 'axios'
 import { useWorker } from '@/hooks/useWorker'
 
 import { Transcriber, TranscriberData } from '@/lib/types'
 
 export function useTranscriber(): Transcriber {
   const [output, setOutput] = useState<TranscriberData | undefined>()
+  const [llmResponse, setLlmResponse] = useState<string | undefined>()
   const [isProcessing, setIsProcessing] = useState(false)
   const [isModelLoading, setIsModelLoading] = useState(false)
   const [modelLoadingProgress, setModelLoadingProgress] = useState(0)
@@ -21,6 +23,17 @@ export function useTranscriber(): Transcriber {
       case 'complete':
         setOutput(message.data)
         setIsProcessing(false)
+        // Call OpenAI endpoint with transcript
+        if (message.data && message.data.text) {
+          setLlmResponse(undefined)
+          axios.post('/api/chat', { prompt: message.data.text })
+            .then(res => {
+              setLlmResponse(res.data.result)
+            })
+            .catch(() => {
+              setLlmResponse('Error getting response from OpenAI')
+            })
+        }
         break
       case 'initiate':
         setIsModelLoading(true)
@@ -40,6 +53,7 @@ export function useTranscriber(): Transcriber {
 
   const onInputChange = useCallback(() => {
     setOutput(undefined)
+    setLlmResponse(undefined)
   }, [])
 
   const start = useCallback(
@@ -77,7 +91,8 @@ export function useTranscriber(): Transcriber {
       isModelLoading,
       modelLoadingProgress,
       start,
-      output
+      output,
+      llmResponse
     }
   }, [
     onInputChange,
@@ -85,7 +100,8 @@ export function useTranscriber(): Transcriber {
     isModelLoading,
     modelLoadingProgress,
     start,
-    output
+    output,
+    llmResponse
   ])
 
   return transcriber

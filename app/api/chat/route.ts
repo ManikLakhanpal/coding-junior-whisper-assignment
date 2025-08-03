@@ -10,6 +10,7 @@ export async function POST(req: NextRequest) {
     const result = await getChatCompletion(prompt, systemPrompt)
     return NextResponse.json({ result })
   } catch (error: any) {
+    console.log(error)
     return NextResponse.json({ error: error.message || 'Unknown error' }, { status: 500 })
   }
 }
