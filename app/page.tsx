@@ -11,12 +11,12 @@ export default function Home() {
   return (
     <section className='py-24'>
       <div className='container max-w-7xl'>
-        <div className='flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between'>
+        <div className='flex flex-col gap-6'>
           <div className='flex-1'>
             <h1 className='text-5xl font-extrabold tracking-tight sm:text-7xl'>
-              Whisper
+              Coding Junior
             </h1>
-            <p className='mt-1 ml-3'>Audio to text transcription</p>
+            <p className='mt-1 ml-3'>Assignment By Manik Lakhanpal</p>
           </div>
           <div className='flex-1'>
             <div className='flex items-center justify-between text-sm font-medium'>
@@ -25,6 +25,7 @@ export default function Home() {
                 {transcriber.isModelLoading && `Loading model`}
                 {transcriber.modelLoadingProgress === 100 && `Model ready`}
               </span>
+              {/* ? I plan to remove this progress bar */}
               <span>{transcriber.modelLoadingProgress.toFixed()}%</span>
             </div>
 
@@ -36,7 +37,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className='mt-8 flex flex-col gap-6 sm:flex-row'>
+        <div className='mt-8 flex flex-col gap-6'>
           <AudioManager transcriber={transcriber} />
           <Transcript transcriber={transcriber} />
         </div>
