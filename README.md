@@ -2,6 +2,16 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+Create a `.env` file in root and add 
+
+```
+OPENAI_API_KEY=
+
+#Optional for statistics
+LANGSMITH_TRACING=
+LANGSMITH_API_KEY=
+```
+
 First, run the development server:
 
 ```bash
